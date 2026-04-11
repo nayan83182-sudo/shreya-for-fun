@@ -40,7 +40,7 @@ export default function Home() {
         </div>
 
         {/* Bottom indicator */}
-        <div className="absolute bottom-12 flex flex-col items-center animate-pulse" aria-hidden="true">
+        <div className="absolute bottom-12 flex flex-col items-center motion-safe:animate-pulse" aria-hidden="true">
           <span className="text-[10px] font-mono tracking-widest text-blue-300/40 mb-2 uppercase">Initialize Link</span>
           <div className="w-[1px] h-12 bg-gradient-to-b from-blue-400/50 to-transparent"></div>
         </div>
