@@ -6,9 +6,11 @@ import { Sphere, OrbitControls, Environment, PointMaterial, Points, MeshDistortM
 import * as THREE from 'three';
 import { EffectComposer, Bloom, ChromaticAberration, DepthOfField, Noise } from '@react-three/postprocessing';
 import { BlendFunction } from 'postprocessing';
+import { useReducedMotion } from 'framer-motion';
 
 // The Quantum Particles orbiting the core
 function QuantumParticles() {
+  const prefersReducedMotion = useReducedMotion();
   const count = 5000;
   // Use a seeded PRNG or just compute once outside if needed,
   // but to fix the Next.js React Compiler 'impure function' error inside useMemo,
@@ -35,7 +37,7 @@ function QuantumParticles() {
   const ref = useRef<THREE.Points>(null);
 
   useFrame((state, delta) => {
-    if (ref.current) {
+    if (!prefersReducedMotion && ref.current) {
       ref.current.rotation.y += delta * 0.05;
       ref.current.rotation.x += delta * 0.02;
     }
@@ -57,17 +59,22 @@ function QuantumParticles() {
 
 // The core Holographic Mandala
 function HolographicMandala() {
+  const prefersReducedMotion = useReducedMotion();
   const meshRef = useRef<THREE.Mesh>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const materialRef = useRef<any>(null); // Type 'any' used to bypass Next.js strict TS errors on drei internal types
 
   useFrame((state, delta) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.y += delta * 0.1;
-      meshRef.current.rotation.z += delta * 0.05;
-    }
-    if (materialRef.current) {
-      materialRef.current.distort = 0.4 + Math.sin(state.clock.elapsedTime) * 0.2;
+    if (!prefersReducedMotion) {
+      if (meshRef.current) {
+        meshRef.current.rotation.y += delta * 0.1;
+        meshRef.current.rotation.z += delta * 0.05;
+      }
+      if (materialRef.current) {
+        materialRef.current.distort = 0.4 + Math.sin(state.clock.elapsedTime) * 0.2;
+      }
+    } else if (materialRef.current) {
+      materialRef.current.distort = 0.4;
     }
   });
 
@@ -92,10 +99,11 @@ function HolographicMandala() {
 
 // The secondary, solid core inside the mandala
 function InnerCore() {
+  const prefersReducedMotion = useReducedMotion();
   const meshRef = useRef<THREE.Mesh>(null);
 
   useFrame((state, delta) => {
-    if (meshRef.current) {
+    if (!prefersReducedMotion && meshRef.current) {
       meshRef.current.rotation.y -= delta * 0.2;
     }
   });
@@ -114,6 +122,8 @@ function InnerCore() {
 }
 
 export default function AetherforgeScene() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div
       className="w-full h-screen bg-black"
@@ -160,7 +170,7 @@ export default function AetherforgeScene() {
           enableZoom={false}
           minPolarAngle={Math.PI / 3}
           maxPolarAngle={Math.PI / 1.5}
-          autoRotate
+          autoRotate={!prefersReducedMotion}
           autoRotateSpeed={0.5}
         />
       </Canvas>
