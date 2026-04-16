@@ -1,0 +1,3 @@
+## 2024-11-20 - Three.js Canvas Accessibility
+**Learning:** Three.js and React Three Fiber canvases are rendered as opaque `<canvas>` elements that are entirely invisible to screen readers, meaning users with visual impairments have no context about the 3D content or visualization being presented.
+**Action:** Always wrap purely visual `<Canvas>` components in a container `div` and explicitly add `role="img"` and a descriptive `aria-label` to provide an accessible alternative description.
