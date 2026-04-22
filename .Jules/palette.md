@@ -1,0 +1,7 @@
+## 2026-04-10 - Screen Reader Accessibility for ThreeJS/React Three Fiber Canvases
+**Learning:** ThreeJS/React Three Fiber canvases are opaque to screen readers by default. The visual content is rendered inside an HTML `<canvas>` element which screen readers cannot interpret, meaning users relying on assistive technologies miss out on the intended experience or context.
+**Action:** Always add an explicit descriptive `aria-label` and `role="img"` to the wrapper div of a purely visual `<Canvas>` element to explain the visualization. This ensures that the context and purpose of the 3D element are communicated to screen reader users.
+
+## 2026-04-11 - Respecting prefers-reduced-motion in 3D WebGL scenes
+**Learning:** 3D and WebGL experiences, especially continuously spinning/orbiting ones, can trigger severe vestibular disorders (motion sickness) for users. While normal CSS animations are handled by OS preferences natively when configured via CSS, Three.js/React Three Fiber use custom requestAnimationFrame loops that entirely ignore OS-level `prefers-reduced-motion` settings unless explicitly checked.
+**Action:** When building continuous animations inside `useFrame`, always use `framer-motion`'s `useReducedMotion()` hook (or a standard `window.matchMedia('(prefers-reduced-motion: reduce)')` query) and pass the boolean to disable automatic camera rotations, object spinning, and dizzying shader distortions.
