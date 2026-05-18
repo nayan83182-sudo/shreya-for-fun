@@ -115,7 +115,11 @@ function InnerCore() {
 
 export default function AetherforgeScene() {
   return (
-    <div className="w-full h-screen bg-black">
+    <div
+      className="w-full h-screen bg-black"
+      role="img"
+      aria-label="A cinematic 3D visualization of a holographic quantum mandala core with orbiting particles"
+    >
       <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
         {/* Cinematic Lighting */}
         <ambientLight intensity={0.1} color="#001133" />
