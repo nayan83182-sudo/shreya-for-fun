@@ -1,0 +1,3 @@
+## 2025-06-06 - WebGL and Canvas Accessibility
+**Learning:** Pure visual 3D elements like ThreeJS and React Three Fiber `<Canvas>` components are completely opaque to screen readers by default.
+**Action:** Always add an explicit, descriptive `aria-label` and `role="img"` to the wrapper `div` of a purely visual `<Canvas>` element to clearly explain the visualization to users relying on assistive technology.
