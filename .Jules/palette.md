@@ -1,0 +1,3 @@
+## 2024-05-24 - Three.js Canvas Screen Reader Accessibility
+**Learning:** ThreeJS and React Three Fiber `<Canvas>` elements are completely opaque to screen readers by default. Screen readers skip them or don't know how to announce them.
+**Action:** Always wrap purely visual `<Canvas>` elements in a `<div>` with `role="img"` and an explicit, descriptive `aria-label` to provide context to screen reader users about the 3D visualization.
