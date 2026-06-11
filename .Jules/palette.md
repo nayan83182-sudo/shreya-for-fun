@@ -1,0 +1,3 @@
+## 2026-01-11 - Canvas Elements are Opaque to Screen Readers
+**Learning:** ThreeJS and React Three Fiber `<Canvas>` elements are inherently invisible/opaque to screen readers because they lack default semantic HTML structure or text alternatives.
+**Action:** Always wrap purely visual `<Canvas>` elements with a `<div>` that explicitly contains `role="img"` and a descriptive `aria-label` to provide the missing semantic context for accessibility tools.
