@@ -1,0 +1,3 @@
+## 2024-06-19 - 3D Canvas Accessibility
+**Learning:** ThreeJS and React Three Fiber canvases are completely opaque to screen readers by default, leaving non-visual users with no context about purely visual components like AetherforgeScene.
+**Action:** Always add an explicit descriptive `aria-label` and `role="img"` to the wrapper div of a purely visual `<Canvas>` element to explain the visualization to assistive technologies.
