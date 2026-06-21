@@ -10,16 +10,20 @@ import { BlendFunction } from 'postprocessing';
 // The Quantum Particles orbiting the core
 function QuantumParticles() {
   const count = 5000;
-  // Use a seeded PRNG or just compute once outside if needed,
-  // but to fix the Next.js React Compiler 'impure function' error inside useMemo,
-  // we can use a stable random generation or bypass the strict rule.
-  // Actually, since this is run only once on mount, we can use a ref or simple initialization.
+  // Use a seeded PRNG to fix the Next.js React Compiler 'impure function' error
+  // and prevent hydration mismatches.
   const [positions] = React.useState(() => {
+    let seed = 12345;
+    const lcgRandom = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+
     const p = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      const radius = 2 + Math.random() * 5;
-      const theta = 2 * Math.PI * Math.random();
-      const phi = Math.acos(2 * Math.random() - 1);
+      const radius = 2 + lcgRandom() * 5;
+      const theta = 2 * Math.PI * lcgRandom();
+      const phi = Math.acos(2 * lcgRandom() - 1);
 
       const x = radius * Math.sin(phi) * Math.cos(theta);
       const y = radius * Math.sin(phi) * Math.sin(theta);
@@ -55,6 +59,8 @@ function QuantumParticles() {
   );
 }
 
+const HOLO_SPHERE_ARGS: [number, number, number] = [1.5, 128, 128];
+
 // The core Holographic Mandala
 function HolographicMandala() {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -72,7 +78,7 @@ function HolographicMandala() {
   });
 
   return (
-    <Sphere ref={meshRef} args={[1.5, 128, 128]}>
+    <Sphere ref={meshRef} args={HOLO_SPHERE_ARGS}>
       <MeshDistortMaterial
         ref={materialRef}
         color="#1a5cff"
@@ -90,6 +96,8 @@ function HolographicMandala() {
   );
 }
 
+const INNER_SPHERE_ARGS: [number, number, number] = [1, 64, 64];
+
 // The secondary, solid core inside the mandala
 function InnerCore() {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -101,7 +109,7 @@ function InnerCore() {
   });
 
   return (
-    <Sphere ref={meshRef} args={[1, 64, 64]}>
+    <Sphere ref={meshRef} args={INNER_SPHERE_ARGS}>
       <meshStandardMaterial
         color="#ffaa00"
         emissive="#cc6600"
@@ -113,9 +121,16 @@ function InnerCore() {
   );
 }
 
+const CHROMA_OFFSET = new THREE.Vector2(0.002, 0.002);
+
 export default function AetherforgeScene() {
   return (
-    <div className="w-full h-screen bg-black">
+    <div
+      className="w-full h-screen bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      role="img"
+      aria-label="A 3D interactive holographic mandala surrounded by orbiting quantum particles"
+      tabIndex={0}
+    >
       <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
         {/* Cinematic Lighting */}
         <ambientLight intensity={0.1} color="#001133" />
@@ -138,7 +153,7 @@ export default function AetherforgeScene() {
             intensity={1.5}
           />
           <ChromaticAberration
-            offset={new THREE.Vector2(0.002, 0.002)}
+            offset={CHROMA_OFFSET}
             blendFunction={BlendFunction.NORMAL}
           />
           <DepthOfField
