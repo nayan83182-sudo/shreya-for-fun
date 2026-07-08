@@ -1,0 +1,3 @@
+## 2024-10-24 - WebGL Canvas Accessibility
+**Learning:** The `<Canvas>` components from `@react-three/fiber` render opaque WebGL canvases that are completely ignored by screen readers and inaccessible to keyboard users, leading to a loss of context for visual-heavy applications.
+**Action:** For all purely visual 3D elements, wrap them in a structural element containing `role="img"`, a descriptive `aria-label`, `tabIndex={0}`, and explicit focus styles (`focus-visible:ring-2 focus-visible:outline-none`) to ensure semantic meaning and keyboard navigation.
