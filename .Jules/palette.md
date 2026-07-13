@@ -1,0 +1,3 @@
+## 2024-05-18 - Interactive 3D Canvas Accessibility
+**Learning:** 3D `<Canvas>` elements representing core application content (like AetherforgeScene) are opaque to assistive technologies and lack keyboard discoverability by default, creating an accessibility gap for visually impaired or keyboard-reliant users.
+**Action:** Establish a reusable UX pattern for this design system: always wrap primary 3D `<Canvas>` components in a container with `role="img"`, a descriptive `aria-label`, `tabIndex={0}`, and explicit focus styles (`focus-visible:ring-2 focus-visible:outline-none`) to ensure keyboard navigability and semantic presence.
