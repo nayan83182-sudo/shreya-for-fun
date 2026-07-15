@@ -1,0 +1,3 @@
+## 2024-07-15 - Canvas Element Accessibility
+**Learning:** Purely visual `<Canvas>` elements (like those in React Three Fiber) are not inherently keyboard accessible or announced by screen readers.
+**Action:** Always wrap `<Canvas>` elements in a container with `role="img"`, an appropriate `aria-label`, `tabIndex={0}`, and explicit focus states (e.g., `focus-visible:ring-2 focus-visible:outline-none`).
