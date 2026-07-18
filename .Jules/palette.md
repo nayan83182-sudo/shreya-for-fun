@@ -1,0 +1,3 @@
+## 2024-05-24 - 3D Canvas Accessibility
+**Learning:** React Three Fiber `<Canvas>` elements are inherently opaque to screen readers and keyboard navigation. Wrapper elements must explicitly provide context and focusability since the canvas itself cannot.
+**Action:** Added `role="img"`, descriptive `aria-label`, `tabIndex={0}`, and explicit focus styles (`focus-visible:ring-2 focus-visible:outline-none`) to the Canvas wrapper div.
