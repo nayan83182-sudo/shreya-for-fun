@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible 3D Canvas Elements
+**Learning:** 3D Canvas wrappers (like React Three Fiber) are completely opaque to screen readers and keyboard users by default, making them inaccessible dead zones in the UI.
+**Action:** Always wrap visual `<Canvas>` components with a container that includes `role="img"`, a descriptive `aria-label`, `tabIndex={0}`, and explicit focus styles (e.g., `focus-visible:outline-none focus-visible:ring-2`).
